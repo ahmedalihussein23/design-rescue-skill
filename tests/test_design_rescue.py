@@ -9,6 +9,12 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 class AuditTests(unittest.TestCase):
+    def test_demo_spacing_token_has_closed_clamp_expression(self):
+        demo = SCRIPT.parents[3] / "demo" / "index.html"
+        source = demo.read_text(encoding="utf-8")
+        self.assertIn("--space:clamp(1rem,3vw,2rem)", source)
+        self.assertNotIn("--space:clamp(1rem,3vw,2rem;font", source)
+
     def test_flags_missing_resilience_rules(self):
         report = module.audit([(Path("demo.css"), "body { color: #fff; padding: 8px; }")])
         self.assertIn("prefers-reduced-motion", report)
