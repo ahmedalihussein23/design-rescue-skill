@@ -1,4 +1,5 @@
 name: Publish demo
+# Deploy the public demo whenever its source changes.
 on:
   push:
     branches: [main]
