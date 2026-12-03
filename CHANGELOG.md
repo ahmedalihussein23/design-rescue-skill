@@ -1,0 +1,5 @@
+# Changelog
+
+## 0.1.0 — 2026-12-03
+
+- Initial release candidate: Agent Skill, read-only Python CSS heuristic audit, rubric, and unit tests.
