@@ -1,0 +1,5 @@
+:root { --ink: #20252b; --space-4: 1rem; }
+body { color: var(--ink); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 48rem) { .layout { display: block; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
