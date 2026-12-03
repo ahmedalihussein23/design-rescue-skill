@@ -23,7 +23,7 @@ python3 skills/design-rescue/scripts/design_rescue.py tests/fixtures/generic.css
 python3 skills/design-rescue/scripts/design_rescue.py tests/fixtures/resilient.css
 ```
 
-The first fixture triggers the static heuristics; the second includes corresponding CSS patterns. This demo is a source-level check, not a browser-rendered visual comparison.
+The first fixture triggers the static heuristics; the second includes corresponding CSS patterns. The [live coded workflow demo](https://ahmedalihussein23.github.io/design-rescue-skill/) shows a fictional sample interface with a Before/After presentation. It is illustrative; it is not represented as an AI-generated transformation.
 
 ## Install
 
@@ -31,7 +31,7 @@ The first fixture triggers the static heuristics; the second includes correspond
 npx skills add ahmedalihussein23/design-rescue-skill
 ```
 
-The skill is stored in `skills/design-rescue/`. If your agent needs a specific folder, install the repository and select that skill. To run the optional audit manually:
+This public install command was tested with the skills CLI on Codex using a temporary directory. The skill is stored in `skills/design-rescue/`. To run the optional audit manually:
 
 ```bash
 python3 skills/design-rescue/scripts/design_rescue.py path/to/styles.css
@@ -43,20 +43,20 @@ python3 skills/design-rescue/scripts/design_rescue.py path/to/styles/ --output d
 
 Ask your coding agent: “Audit this page with Design Rescue. Preserve existing routes and interactions. Show me evidence and a bounded redesign plan before editing; then run relevant tests and inspect mobile layout.”
 
-The agent should read `skills/design-rescue/SKILL.md` and consult `references/audit-rubric.md` when useful.
+The agent should read `skills/design-rescue/SKILL.md` and consult `skills/design-rescue/references/audit-rubric.md` when useful.
 
 ## Compatibility
 
 | Client | Status |
 |---|---|
-| Agent Skills format | `SKILL.md` metadata follows the public specification; local validation included |
-| skills CLI | Install command is documented; actual public install is tested before release |
-| Claude Code / Codex / Cursor / Copilot / Gemini CLI | Not individually tested in this repository; compatibility depends on each client's current skills support |
+| Agent Skills format | `SKILL.md` metadata follows the public specification; the skills CLI accepted it |
+| skills CLI + Codex | Public install tested with copy mode |
+| Claude Code / Cursor / Copilot / Gemini CLI | Not individually tested in this repository; compatibility depends on each client's current skills support |
 | Python audit script | Tested with Python 3.12; standard library only |
 
 ## Differentiation
 
-Compared with broad frontend design tools such as [Impeccable](https://github.com/pbakaus/impeccable) and [Unslop](https://github.com/heydamir/unslop), this project is intentionally narrower: it pairs a read-only, reproducible CSS report with an explicit preservation-and-verification protocol for changes to an existing codebase. It does not claim better visual output or replace those tools.
+Compared with broad frontend design tools such as [Impeccable](https://github.com/pbakaus/impeccable) and [Unslop](https://github.com/heydamir/unslop), this project is intentionally narrower: it pairs a read-only, reproducible CSS report with an explicit preservation-and-verification protocol for changes to an existing codebase. It does not claim better visual output or replace those tools. See [competitive positioning](docs/competitive-positioning.md).
 
 ## Tests
 
