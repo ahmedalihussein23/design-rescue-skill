@@ -14,5 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install 'playwright>=1.50,<2'
+      - run: python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s tests -v
       - run: python -m py_compile skills/design-rescue/scripts/design_rescue.py
+      - run: python tests/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-rescue-screenshots
+          path: artifacts/screenshots/*.png
